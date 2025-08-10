@@ -1,0 +1,661 @@
+{
+  "last_node_id": 183,
+  "last_link_id": 475,
+  "nodes": [
+    {
+      "id": 172,
+      "type": "ToDetailerPipe",
+      "pos": {
+        "0": 5527,
+        "1": -604
+      },
+      "size": {
+        "0": 400,
+        "1": 289
+      },
+      "flags": {
+        "collapsed": false
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 472
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 457
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 458
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 471
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 461
+        },
+        {
+          "name": "bbox_detector",
+          "type": "BBOX_DETECTOR",
+          "link": 450
+        },
+        {
+          "name": "sam_model_opt",
+          "type": "SAM_MODEL",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "segm_detector_opt",
+          "type": "SEGM_DETECTOR",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "detailer_hook",
+          "type": "DETAILER_HOOK",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "detailer_pipe",
+          "type": "DETAILER_PIPE",
+          "links": [
+            449
+          ],
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ToDetailerPipe"
+      },
+      "widgets_values": [
+        "",
+        "Select the LoRA to add to the text",
+        "Select the Wildcard to add to the text"
+      ]
+    },
+    {
+      "id": 170,
+      "type": "UltralyticsDetectorProvider",
+      "pos": {
+        "0": 5028,
+        "1": -176
+      },
+      "size": {
+        "0": 315,
+        "1": 78
+      },
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BBOX_DETECTOR",
+          "type": "BBOX_DETECTOR",
+          "links": [
+            450
+          ],
+          "slot_index": 0,
+          "shape": 3
+        },
+        {
+          "name": "SEGM_DETECTOR",
+          "type": "SEGM_DETECTOR",
+          "links": [],
+          "slot_index": 1,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UltralyticsDetectorProvider"
+      },
+      "widgets_values": [
+        "bbox/face_yolov8m.pt"
+      ]
+    },
+    {
+      "id": 166,
+      "type": "UNETLoader",
+      "pos": {
+        "0": 5002,
+        "1": -797
+      },
+      "size": {
+        "0": 315,
+        "1": 82
+      },
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            472
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "flux1-dev.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 145,
+      "type": "DualCLIPLoader",
+      "pos": {
+        "0": 5013,
+        "1": -655
+      },
+      "size": {
+        "0": 329.5699157714844,
+        "1": 106
+      },
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            457,
+            460
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DualCLIPLoader"
+      },
+      "widgets_values": [
+        "t5xxl_fp16.safetensors",
+        "clip_l.safetensors",
+        "flux"
+      ]
+    },
+    {
+      "id": 142,
+      "type": "VAELoader",
+      "pos": {
+        "0": 5002,
+        "1": -492
+      },
+      "size": {
+        "0": 311.81634521484375,
+        "1": 60.429901123046875
+      },
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            458
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "-- VAELoader"
+      },
+      "widgets_values": [
+        "ae.safetensors"
+      ]
+    },
+    {
+      "id": 171,
+      "type": "FaceDetailerPipe",
+      "pos": {
+        "0": 6015,
+        "1": -47
+      },
+      "size": {
+        "0": 346,
+        "1": 994
+      },
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 473
+        },
+        {
+          "name": "detailer_pipe",
+          "type": "DETAILER_PIPE",
+          "link": 449
+        },
+        {
+          "name": "scheduler_func_opt",
+          "type": "SCHEDULER_FUNC",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            454
+          ],
+          "slot_index": 0,
+          "shape": 3
+        },
+        {
+          "name": "cropped_refined",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 1,
+          "shape": 6
+        },
+        {
+          "name": "cropped_enhanced_alpha",
+          "type": "IMAGE",
+          "links": null,
+          "shape": 6
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null,
+          "shape": 3
+        },
+        {
+          "name": "detailer_pipe",
+          "type": "DETAILER_PIPE",
+          "links": null,
+          "shape": 3
+        },
+        {
+          "name": "cnet_images",
+          "type": "IMAGE",
+          "links": null,
+          "shape": 6
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FaceDetailerPipe"
+      },
+      "widgets_values": [
+        512,
+        true,
+        1024,
+        12346,
+        "fixed",
+        20,
+        1,
+        "deis",
+        "beta",
+        0.22,
+        5,
+        true,
+        true,
+        0.5,
+        20,
+        3,
+        "center-1",
+        0,
+        0.93,
+        0,
+        0.7,
+        "False",
+        10,
+        0.2,
+        1,
+        false,
+        20
+      ]
+    },
+    {
+      "id": 180,
+      "type": "LoadImage",
+      "pos": {
+        "0": 5351,
+        "1": 128
+      },
+      "size": [
+        315,
+        314
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            473
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "2024-11-20-195549__0.png",
+        "image"
+      ]
+    },
+    {
+      "id": 176,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": 4965,
+        "1": -386
+      },
+      "size": {
+        "0": 422.84503173828125,
+        "1": 164.31304931640625
+      },
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 460
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 474,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            461,
+            471
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "CLIP Text Encode (Positive Prompt)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "a furry cat riding a motor cycle, photoreal, 35mm, bokeh"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 182,
+      "type": "Simple String",
+      "pos": {
+        "0": 4553,
+        "1": -342
+      },
+      "size": {
+        "0": 315,
+        "1": 58
+      },
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            474
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Simple String"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 174,
+      "type": "Image Saver",
+      "pos": {
+        "0": 6689,
+        "1": -30
+      },
+      "size": {
+        "0": 400,
+        "1": 826
+      },
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 454
+        },
+        {
+          "name": "counter",
+          "type": "INT",
+          "link": 475,
+          "widget": {
+            "name": "counter"
+          },
+          "shape": 7
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Image Saver"
+      },
+      "widgets_values": [
+        "FaceDetail_%time",
+        "ProwiseClassroomC1Upscale",
+        "png",
+        20,
+        7,
+        "",
+        "",
+        "normal",
+        "unknown",
+        "unknown",
+        0,
+        512,
+        512,
+        true,
+        100,
+        false,
+        1,
+        1,
+        0,
+        "%Y-%m-%d-%H%M%S",
+        false,
+        true
+      ]
+    },
+    {
+      "id": 183,
+      "type": "INTConstant",
+      "pos": {
+        "0": 6421.85791015625,
+        "1": 16.526073455810547
+      },
+      "size": [
+        200,
+        58
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "links": [
+            475
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "INTConstant"
+      },
+      "widgets_values": [
+        1
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    }
+  ],
+  "links": [
+    [
+      449,
+      172,
+      0,
+      171,
+      1,
+      "DETAILER_PIPE"
+    ],
+    [
+      450,
+      170,
+      0,
+      172,
+      5,
+      "BBOX_DETECTOR"
+    ],
+    [
+      454,
+      171,
+      0,
+      174,
+      0,
+      "IMAGE"
+    ],
+    [
+      457,
+      145,
+      0,
+      172,
+      1,
+      "CLIP"
+    ],
+    [
+      458,
+      142,
+      0,
+      172,
+      2,
+      "VAE"
+    ],
+    [
+      460,
+      145,
+      0,
+      176,
+      0,
+      "CLIP"
+    ],
+    [
+      461,
+      176,
+      0,
+      172,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      471,
+      176,
+      0,
+      172,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      472,
+      166,
+      0,
+      172,
+      0,
+      "MODEL"
+    ],
+    [
+      473,
+      180,
+      0,
+      171,
+      0,
+      "IMAGE"
+    ],
+    [
+      474,
+      182,
+      0,
+      176,
+      1,
+      "STRING"
+    ],
+    [
+      475,
+      183,
+      0,
+      174,
+      1,
+      "INT"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5559917313492827,
+      "offset": [
+        -4551.965416151278,
+        581.9642526215407
+      ]
+    },
+    "groupNodes": {}
+  },
+  "version": 0.4
+}

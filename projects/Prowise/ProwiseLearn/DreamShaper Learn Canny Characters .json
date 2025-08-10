@@ -1,0 +1,954 @@
+{
+  "last_node_id": 184,
+  "last_link_id": 280,
+  "nodes": [
+    {
+      "id": 145,
+      "type": "CheckpointLoaderSimple",
+      "pos": {
+        "0": -3331,
+        "1": 39
+      },
+      "size": {
+        "0": 644.32861328125,
+        "1": 142.96600341796875
+      },
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            228
+          ],
+          "slot_index": 0,
+          "shape": 3
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            232,
+            234
+          ],
+          "slot_index": 1,
+          "shape": 3
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            240
+          ],
+          "slot_index": 2,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "dreamshaperXL_sfwLightningDPMSDE.safetensors"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 146,
+      "type": "KSampler",
+      "pos": {
+        "0": -1233,
+        "1": -47
+      },
+      "size": {
+        "0": 315,
+        "1": 262
+      },
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 228
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 229
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 230,
+          "slot_index": 2
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 231,
+          "slot_index": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            239
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        568911647456768,
+        "randomize",
+        4,
+        2,
+        "dpmpp_sde",
+        "karras",
+        1
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 147,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": -1901,
+        "1": 292
+      },
+      "size": {
+        "0": 400,
+        "1": 200
+      },
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 232
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 279,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            235
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode1"
+      },
+      "widgets_values": [
+        "a dark warrior, digital painting, zbrush, artstation,character sheet, in different poses and angles, including front view, side view, and back view, turnaround sheet"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 148,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": -2646,
+        "1": 398
+      },
+      "size": {
+        "0": 432.9786376953125,
+        "1": 131.46112060546875
+      },
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 234
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            236
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "dark, (shadows:1.3), watermark, deformed, ugly, glossy, (strong highlight:1), (PLASTIC:1.05), (SAD MOUTH:3), wet, outlines, (harsh shadows:1.5), (strong highlights:1.3), (photorealistic textures:1.2), (3D look:1.5), (sharp contrasts:1.3), (direct lighting:1.4), (pout:1.3), (downward lips:1.3), (tight mouth:1.3). (gloss:1.05). 3d model, render, dark areas, shadow, \n"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 149,
+      "type": "ControlNetApplyAdvanced",
+      "pos": {
+        "0": -2027,
+        "1": 687
+      },
+      "size": {
+        "0": 315,
+        "1": 186
+      },
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 235
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 236
+        },
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 237,
+          "slot_index": 2
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 238,
+          "slot_index": 3
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            229
+          ],
+          "slot_index": 0,
+          "shape": 3
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            230
+          ],
+          "slot_index": 1,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetApplyAdvanced"
+      },
+      "widgets_values": [
+        0.8,
+        0,
+        0.8
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 150,
+      "type": "ControlNetLoader",
+      "pos": {
+        "0": -3010,
+        "1": 680
+      },
+      "size": {
+        "0": 497.60028076171875,
+        "1": 62.510650634765625
+      },
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [
+            237
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetLoader"
+      },
+      "widgets_values": [
+        "xinsir-all-in-one-sdxl.safetensors"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 156,
+      "type": "EmptyLatentImage",
+      "pos": {
+        "0": -1908,
+        "1": 53
+      },
+      "size": {
+        "0": 315,
+        "1": 106
+      },
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            231
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        1536,
+        768,
+        1
+      ]
+    },
+    {
+      "id": 158,
+      "type": "PrimitiveNode",
+      "pos": {
+        "0": -1600,
+        "1": 750
+      },
+      "size": {
+        "0": 311.69195556640625,
+        "1": 100.81940460205078
+      },
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            246,
+            247
+          ],
+          "slot_index": 0,
+          "widget": {
+            "name": "row_index"
+          }
+        }
+      ],
+      "title": "row_index",
+      "properties": {
+        "Run widget replace on values": false
+      },
+      "widgets_values": [
+        286,
+        "increment"
+      ]
+    },
+    {
+      "id": 163,
+      "type": "Note",
+      "pos": {
+        "0": -1960,
+        "1": 940
+      },
+      "size": {
+        "0": 210,
+        "1": 105.47750854492188
+      },
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "text": ""
+      },
+      "widgets_values": [
+        "0.8\n0.0\n0.8\n"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 152,
+      "type": "VAEDecode",
+      "pos": {
+        "0": -790,
+        "1": 350
+      },
+      "size": {
+        "0": 210,
+        "1": 46
+      },
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 239
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 240
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            274
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 161,
+      "type": "LoadCSV",
+      "pos": {
+        "0": -1130,
+        "1": 670
+      },
+      "size": {
+        "0": 315,
+        "1": 106
+      },
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "row_index",
+          "type": "INT",
+          "link": 247,
+          "widget": {
+            "name": "row_index"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            275
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadCSV"
+      },
+      "widgets_values": [
+        "D:\\Prowise\\LearnAvatar\\data\\sub_desc_418.csv",
+        "character",
+        286
+      ]
+    },
+    {
+      "id": 160,
+      "type": "LoadCSV",
+      "pos": {
+        "0": -1140,
+        "1": 850
+      },
+      "size": {
+        "0": 315,
+        "1": 106
+      },
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "row_index",
+          "type": "INT",
+          "link": 246,
+          "widget": {
+            "name": "row_index"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            276
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadCSV"
+      },
+      "widgets_values": [
+        "D:\\Prowise\\LearnAvatar\\data\\sub_desc_418.csv",
+        "description",
+        286
+      ]
+    },
+    {
+      "id": 164,
+      "type": "ImpactStringSelector",
+      "pos": {
+        "0": -1501,
+        "1": 993
+      },
+      "size": {
+        "0": 705.1588134765625,
+        "1": 279.9202880859375
+      },
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            277
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImpactStringSelector"
+      },
+      "widgets_values": [
+        ", cartoon style, cartoon Shading, manga, (ghibli style:1.5), intricate design, lots of details, use a wide range of colors, \n(WHITE paper BACKGROUND:1.4), light background, bright room, EVENLY LIT, front lighting, flash lit, studio lighting, posca, \nin different poses and angles, \nincluding front view, side view, and back view, (turnaround sheet:1.15). (model sheet:1.1).\n\nsoft shading, painterly shading, subtle gradients, hand-drawn look, (2D style shading:1.3). comic book.\ntextured brushstrokes, soft color transitions, watercolor feel, light airbrushing.\nsoft lighting, diffused light, ambient light, overcast lighting, fill lighting.\n",
+        true,
+        0
+      ]
+    },
+    {
+      "id": 169,
+      "type": "ImpactStringSelector",
+      "pos": {
+        "0": -781,
+        "1": 1105
+      },
+      "size": {
+        "0": 705.1588134765625,
+        "1": 279.9202880859375
+      },
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            278
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImpactStringSelector"
+      },
+      "widgets_values": [
+        "Chibi anime art style, cute and exaggerated characters, large heads and small bodies, expressive facial features, playful and whimsical, popular in manga and anime . flat shaded. ",
+        true,
+        0
+      ]
+    },
+    {
+      "id": 184,
+      "type": "TextConcatenationFourInputs",
+      "pos": {
+        "0": -198.61863708496094,
+        "1": 553.0595703125
+      },
+      "size": {
+        "0": 378,
+        "1": 154
+      },
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text_a",
+          "type": "STRING",
+          "link": 275,
+          "widget": {
+            "name": "text_a"
+          },
+          "shape": 7
+        },
+        {
+          "name": "text_b",
+          "type": "STRING",
+          "link": 276,
+          "widget": {
+            "name": "text_b"
+          },
+          "shape": 7
+        },
+        {
+          "name": "text_c",
+          "type": "STRING",
+          "link": 277,
+          "widget": {
+            "name": "text_c"
+          },
+          "shape": 7
+        },
+        {
+          "name": "text_d",
+          "type": "STRING",
+          "link": 278,
+          "widget": {
+            "name": "text_d"
+          },
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            279
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TextConcatenationFourInputs"
+      },
+      "widgets_values": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 151,
+      "type": "LoadImage",
+      "pos": {
+        "0": -3000,
+        "1": 830
+      },
+      "size": {
+        "0": 582.6317138671875,
+        "1": 387.82659912109375
+      },
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            238
+          ],
+          "slot_index": 0,
+          "shape": 3
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PoseInput"
+      },
+      "widgets_values": [
+        "Canny_Remake_1536_768_no_side_eye.png",
+        "image"
+      ],
+      "color": "#232",
+      "bgcolor": "#353",
+      "shape": 4
+    },
+    {
+      "id": 183,
+      "type": "PreviewImage",
+      "pos": {
+        "0": 296.9420166015625,
+        "1": 291.6433410644531
+      },
+      "size": [
+        1951.0789412005697,
+        1161.6972909617157
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 274
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      228,
+      145,
+      0,
+      146,
+      0,
+      "MODEL"
+    ],
+    [
+      229,
+      149,
+      0,
+      146,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      230,
+      149,
+      1,
+      146,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      231,
+      156,
+      0,
+      146,
+      3,
+      "LATENT"
+    ],
+    [
+      232,
+      145,
+      1,
+      147,
+      0,
+      "CLIP"
+    ],
+    [
+      234,
+      145,
+      1,
+      148,
+      0,
+      "CLIP"
+    ],
+    [
+      235,
+      147,
+      0,
+      149,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      236,
+      148,
+      0,
+      149,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      237,
+      150,
+      0,
+      149,
+      2,
+      "CONTROL_NET"
+    ],
+    [
+      238,
+      151,
+      0,
+      149,
+      3,
+      "IMAGE"
+    ],
+    [
+      239,
+      146,
+      0,
+      152,
+      0,
+      "LATENT"
+    ],
+    [
+      240,
+      145,
+      2,
+      152,
+      1,
+      "VAE"
+    ],
+    [
+      246,
+      158,
+      0,
+      160,
+      0,
+      "INT"
+    ],
+    [
+      247,
+      158,
+      0,
+      161,
+      0,
+      "INT"
+    ],
+    [
+      274,
+      152,
+      0,
+      183,
+      0,
+      "IMAGE"
+    ],
+    [
+      275,
+      161,
+      0,
+      184,
+      0,
+      "STRING"
+    ],
+    [
+      276,
+      160,
+      0,
+      184,
+      1,
+      "STRING"
+    ],
+    [
+      277,
+      164,
+      0,
+      184,
+      2,
+      "STRING"
+    ],
+    [
+      278,
+      169,
+      0,
+      184,
+      3,
+      "STRING"
+    ],
+    [
+      279,
+      184,
+      0,
+      147,
+      1,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "ControlNet",
+      "bounding": [
+        -3095,
+        579,
+        1413,
+        650
+      ],
+      "color": "#8A8",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6115909044841775,
+      "offset": [
+        3479.2261378020794,
+        431.0524769956627
+      ]
+    }
+  },
+  "version": 0.4
+}
