@@ -1,0 +1,884 @@
+{
+  "id": "9a4701c8-27fc-4190-8f84-4aa08585ad11",
+  "revision": 0,
+  "last_node_id": 213,
+  "last_link_id": 346,
+  "nodes": [
+    {
+      "id": 134,
+      "type": "SRStringLine",
+      "pos": [
+        99.99986482981267,
+        1787.9999929980158
+      ],
+      "size": [
+        269.921875,
+        117.21354166666667
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "aux_id": "StefanRademakers/comfyui_SRNodes",
+        "ver": "b61e8dba486568d1a08fa090a7e8ca42ca5f98ed",
+        "Node name for S&R": "SRStringLine",
+        "ue_properties": {
+          "version": "7.5.2",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        ", prompt: ",
+        1
+      ]
+    },
+    {
+      "id": 136,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        99.99986482981267,
+        1999.999749689307
+      ],
+      "size": [
+        269.921875,
+        63.333333333333336
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "title": "useTurbo",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.57",
+        "Node name for S&R": "PrimitiveBoolean",
+        "ue_properties": {
+          "version": "7.5.2",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 166,
+      "type": "LoadImageFromPath",
+      "pos": [
+        1734.5516758269086,
+        1462.7209297449883
+      ],
+      "size": [
+        365.05208333333337,
+        133.88020833333334
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "reference Image 2",
+          "name": "image_path",
+          "type": "STRING",
+          "widget": {
+            "name": "image_path"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            244
+          ]
+        },
+        {
+          "name": "file_path",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "referenceImage2",
+      "properties": {
+        "aux_id": "Tr1dae/ComfyUI-EasyFilePaths",
+        "ver": "26666266bf1ae2e9cb969f5fd0c96927430aac02",
+        "Node name for S&R": "LoadImageFromPath",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "filepath",
+        false
+      ]
+    },
+    {
+      "id": 165,
+      "type": "LoadImageFromPath",
+      "pos": [
+        1729.5516861564952,
+        1250.970491207109
+      ],
+      "size": [
+        365.05208333333337,
+        133.88020833333334
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "reference Image 1",
+          "name": "image_path",
+          "type": "STRING",
+          "widget": {
+            "name": "image_path"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            245
+          ]
+        },
+        {
+          "name": "file_path",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "referenceImage1",
+      "properties": {
+        "aux_id": "Tr1dae/ComfyUI-EasyFilePaths",
+        "ver": "26666266bf1ae2e9cb969f5fd0c96927430aac02",
+        "Node name for S&R": "LoadImageFromPath",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "filepath",
+        false
+      ]
+    },
+    {
+      "id": 164,
+      "type": "LoadImageFromPath",
+      "pos": [
+        1732.8693744552243,
+        1067.7372703754918
+      ],
+      "size": [
+        365.05208333333337,
+        133.88020833333334
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "baseimage",
+          "name": "image_path",
+          "type": "STRING",
+          "widget": {
+            "name": "image_path"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            246
+          ]
+        },
+        {
+          "name": "file_path",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "baseImage",
+      "properties": {
+        "aux_id": "Tr1dae/ComfyUI-EasyFilePaths",
+        "ver": "26666266bf1ae2e9cb969f5fd0c96927430aac02",
+        "Node name for S&R": "LoadImageFromPath",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "filepath",
+        false
+      ]
+    },
+    {
+      "id": 167,
+      "type": "ImageSaveToPath",
+      "pos": [
+        3439.696294070265,
+        1120.7229502824646
+      ],
+      "size": [
+        363.2682291666667,
+        145.546875
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 340
+        }
+      ],
+      "outputs": [],
+      "title": "SaveImageToPath",
+      "properties": {
+        "aux_id": "Tr1dae/ComfyUI-EasyFilePaths",
+        "ver": "26666266bf1ae2e9cb969f5fd0c96927430aac02",
+        "Node name for S&R": "ImageSaveToPath",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "D:\\Temp\\test\\imageinOut.png",
+        "true"
+      ]
+    },
+    {
+      "id": 173,
+      "type": "LoadImageFromPath",
+      "pos": [
+        1730.2047897322875,
+        1678.7350834377698
+      ],
+      "size": [
+        365.05208333333337,
+        133.88020833333334
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "reference Image 3",
+          "name": "image_path",
+          "type": "STRING",
+          "widget": {
+            "name": "image_path"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            243
+          ]
+        },
+        {
+          "name": "file_path",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "referenceImage3",
+      "properties": {
+        "aux_id": "Tr1dae/ComfyUI-EasyFilePaths",
+        "ver": "26666266bf1ae2e9cb969f5fd0c96927430aac02",
+        "Node name for S&R": "LoadImageFromPath",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "filepath",
+        false
+      ]
+    },
+    {
+      "id": 210,
+      "type": "SRTextBlock",
+      "pos": [
+        2174.7170113698903,
+        918.1612702579247
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "input",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "label": "prompt extra",
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            344
+          ]
+        }
+      ],
+      "title": "prompt_extra",
+      "properties": {
+        "aux_id": "StefanRademakers/comfyui_SRNodes",
+        "ver": "b61e8dba486568d1a08fa090a7e8ca42ca5f98ed",
+        "Node name for S&R": "SRTextBlock",
+        "ue_properties": {
+          "version": "7.5.2",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "",
+        1
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 172,
+      "type": "SRDetectImageInputsFour",
+      "pos": [
+        2295.1288708428183,
+        1265.6578270312496
+      ],
+      "size": [
+        292.0182291666667,
+        290
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_a",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 246
+        },
+        {
+          "name": "image_b",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 245
+        },
+        {
+          "name": "image_c",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 244
+        },
+        {
+          "name": "image_d",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 243
+        }
+      ],
+      "outputs": [
+        {
+          "name": "USE_IMAGE_1",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "USE_IMAGE_2",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "USE_IMAGE_3",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "USE_IMAGE_4",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "out_a",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "out_b",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "out_c",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "out_d",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGES",
+          "type": "IMAGE",
+          "links": [
+            339
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "StefanRademakers/comfyui_SRNodes",
+        "ver": "5f54c63879cf3db8936f35845735f42c9b19627e",
+        "Node name for S&R": "SRDetectImageInputsFour",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        true,
+        true,
+        true,
+        "#000000"
+      ]
+    },
+    {
+      "id": 211,
+      "type": "GeminiImage2Node",
+      "pos": [
+        2741.615392470195,
+        1268.012795886139
+      ],
+      "size": [
+        410,
+        470
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 339
+        },
+        {
+          "name": "files",
+          "shape": 7,
+          "type": "GEMINI_INPUT_FILES",
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 345
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": 346
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            340
+          ]
+        },
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.10.0",
+        "Node name for S&R": "GeminiImage2Node",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Replace the empty chair in the front with a gray stability ball, where people sit on the straighten their back and to sit up right. Like the ball in image 2.",
+        "gemini-3-pro-image-preview",
+        127065186151163,
+        "randomize",
+        "16:9",
+        "2K",
+        "IMAGE",
+        "You are an expert image-generation engine. You must ALWAYS produce an image.\nInterpret all user input—regardless of format, intent, or abstraction—as literal visual directives for image composition.\nIf a prompt is conversational or lacks specific visual details, you must creatively invent a concrete visual scenario that depicts the concept.\nPrioritize generating the visual representation above any text, formatting, or conversational requests."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 133,
+      "type": "SRTextBlock",
+      "pos": [
+        2199.966521207553,
+        621.7334224638171
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "input",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "label": "prompt",
+          "name": "text",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            342
+          ]
+        }
+      ],
+      "title": "prompt",
+      "properties": {
+        "aux_id": "StefanRademakers/comfyui_SRNodes",
+        "ver": "b61e8dba486568d1a08fa090a7e8ca42ca5f98ed",
+        "Node name for S&R": "SRTextBlock",
+        "ue_properties": {
+          "version": "7.5.2",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "",
+        1
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 212,
+      "type": "SRTextConcatenationFourInputs",
+      "pos": [
+        2718.926126515938,
+        733.520372754936
+      ],
+      "size": [
+        255.52083333333334,
+        173.88020833333334
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text_a",
+          "shape": 7,
+          "type": "STRING",
+          "link": 342
+        },
+        {
+          "name": "text_b",
+          "shape": 7,
+          "type": "STRING",
+          "link": 344
+        },
+        {
+          "name": "text_c",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "text_d",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            345
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "StefanRademakers/comfyui_SRNodes",
+        "ver": "5f54c63879cf3db8936f35845735f42c9b19627e",
+        "Node name for S&R": "SRTextConcatenationFourInputs",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        ", ",
+        false
+      ]
+    },
+    {
+      "id": 213,
+      "type": "SRAspectRatioNode",
+      "pos": [
+        2301.7975250509703,
+        1630.2605554601091
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "links": [
+            346
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "StefanRademakers/comfyui_SRNodes",
+        "ver": "5f54c63879cf3db8936f35845735f42c9b19627e",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "SRAspectRatioNode"
+      },
+      "widgets_values": [
+        "16:9"
+      ]
+    }
+  ],
+  "links": [
+    [
+      243,
+      173,
+      0,
+      172,
+      3,
+      "IMAGE"
+    ],
+    [
+      244,
+      166,
+      0,
+      172,
+      2,
+      "IMAGE"
+    ],
+    [
+      245,
+      165,
+      0,
+      172,
+      1,
+      "IMAGE"
+    ],
+    [
+      246,
+      164,
+      0,
+      172,
+      0,
+      "IMAGE"
+    ],
+    [
+      339,
+      172,
+      8,
+      211,
+      0,
+      "IMAGE"
+    ],
+    [
+      340,
+      211,
+      0,
+      167,
+      0,
+      "IMAGE"
+    ],
+    [
+      342,
+      133,
+      0,
+      212,
+      0,
+      "STRING"
+    ],
+    [
+      344,
+      210,
+      0,
+      212,
+      1,
+      "STRING"
+    ],
+    [
+      345,
+      212,
+      0,
+      211,
+      2,
+      "STRING"
+    ],
+    [
+      346,
+      213,
+      0,
+      211,
+      3,
+      "COMBO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ue_links": [],
+    "workflowRendererVersion": "LG",
+    "ds": {
+      "scale": 0.9257535459327149,
+      "offset": [
+        -1357.4922256914551,
+        -595.5041279731777
+      ]
+    },
+    "linearData": {
+      "inputs": [
+        [
+          133,
+          "text"
+        ],
+        [
+          210,
+          "text"
+        ],
+        [
+          164,
+          "image_path"
+        ],
+        [
+          213,
+          "aspect_ratio"
+        ],
+        [
+          165,
+          "image_path"
+        ],
+        [
+          166,
+          "image_path"
+        ],
+        [
+          173,
+          "image_path"
+        ]
+      ],
+      "outputs": [
+        167
+      ]
+    },
+    "linearMode": true,
+    "links_added_by_ue": [],
+    "frontendVersion": "1.41.19",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>ComfyUI Model Report</title>
+
+    <style>
+      body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; }
+      h1 { font-size: 22px; margin-bottom: 6px; }
+      h2 { font-size: 18px; margin-top: 24px; }
+      .meta { color: #444; margin-bottom: 16px; }
+      table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+      th, td { border: 1px solid #ddd; padding: 8px; font-size: 13px; }
+      th { background: #f6f6f6; text-align: left; }
+      tbody tr:nth-child(odd) { background: #fafafa; }
+      .small { font-size: 12px; color:#666; }
+      .missing { color: #a00; font-weight: 600; }
+      .total-size { color: #aa0000; font-size: 24px; font-weight: 800; }
+    </style>
+    
+</head>
+<body>
+  <h1>ComfyUI Model Report</h1>
+  <div class="meta">
+    Generated: 2026-03-04 11:39:42<br/>
+    Workflow: D:\ComfyUI\Shared\workflows\SkyReelsLipSync.json<br/>
+    Models root: D:\ComfyUI\Shared\models<br/>
+    <span class="total-size">Total size of unique local models: 30.41 GB</span>
+  </div>
+
+  <h2>Referenced Model Files</h2>
+  <p class="small">Each model basename appears once. If found locally, the full path and size are shown. URL column links to a detected repo URL if present in the workflow JSON.</p>
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model_filename</th>
+      <th>extension</th>
+      <th>repo_url</th>
+      <th>full_path</th>
+      <th>file_size</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Alternative to the download node is to use single .safetensors</td>
+      <td>.safetensors</td>
+      <td></td>
+      <td><span class="missing">Not found</span></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>MelBandRoformer_fp16.safetensors</td>
+      <td>.safetensors</td>
+      <td></td>
+      <td>D:\ComfyUI\Shared\models\unet\MelBandRoformer_fp16.safetensors</td>
+      <td>435.33 MB</td>
+    </tr>
+    <tr>
+      <td>Wan21-SkyReelsV3-A2V_fp8_scaled_mixed.safetensors</td>
+      <td>.safetensors</td>
+      <td><a href="https://huggingface.co/Kijai/WanVideo_comfy_fp8_scaled/blob/main/SkyReelsV3/Wan21-SkyReelsV3-A2V_fp8_scaled_mixed.safetensors](https://huggingface.co/Kijai/WanVideo_comfy_fp8_scaled/blob/main/SkyReelsV3/Wan21-SkyReelsV3-A2V_fp8_scaled_mixed.safetensors)\n\n" target="_blank" rel="noopener">https://huggingface.co/Kijai/WanVideo_comfy_fp8_scaled/blob/main/SkyReelsV3/Wan21-SkyReelsV3-A2V_fp8_scaled_mixed.safetensors](https://huggingface.co/Kijai/WanVideo_comfy_fp8_scaled/blob/main/SkyReelsV3/Wan21-SkyReelsV3-A2V_fp8_scaled_mixed.safetensors)\n\n</a></td>
+      <td>D:\ComfyUI\Shared\models\unet\Wan21-SkyReelsV3-A2V_fp8_scaled_mixed.safetensors</td>
+      <td>17.82 GB</td>
+    </tr>
+    <tr>
+      <td>Wan2_1_VAE_bf16.safetensors</td>
+      <td>.safetensors</td>
+      <td></td>
+      <td>D:\ComfyUI\Shared\models\vae\Wan2_1_VAE_bf16.safetensors</td>
+      <td>242.05 MB</td>
+    </tr>
+    <tr>
+      <td>clip_vision_h.safetensors</td>
+      <td>.safetensors</td>
+      <td></td>
+      <td>D:\ComfyUI\Shared\models\clip_vision\clip_vision_h.safetensors</td>
+      <td>1.18 GB</td>
+    </tr>
+    <tr>
+      <td>umt5-xxl-enc-bf16.safetensors</td>
+      <td>.safetensors</td>
+      <td></td>
+      <td>D:\ComfyUI\Shared\models\clip\umt5-xxl-enc-bf16.safetensors</td>
+      <td>10.58 GB</td>
+    </tr>
+    <tr>
+      <td>wav2vec2-chinese-base_fp16.safetensors</td>
+      <td>.safetensors</td>
+      <td></td>
+      <td>D:\ComfyUI\Shared\models\Wav2Vec2\wav2vec2-chinese-base_fp16.safetensors</td>
+      <td>181.31 MB</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>Nodes Referencing Model Files</h2>
+  <p class="small">Which nodes referenced which model-like strings.</p>
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>node_id</th>
+      <th>node_type</th>
+      <th>model</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>238</td>
+      <td>CLIPVisionLoader</td>
+      <td>clip_vision_h.safetensors</td>
+    </tr>
+    <tr>
+      <td>239</td>
+      <td>MarkdownNote</td>
+      <td>(https://huggingface.co/Kijai/WanVideo_comfy_fp8_scaled/blob/main/SkyReelsV3/Wan21-SkyReelsV3-A2V_fp8_scaled_mixed.safetensors</td>
+    </tr>
+    <tr>
+      <td>239</td>
+      <td>MarkdownNote</td>
+      <td>https://huggingface.co/Kijai/WanVideo_comfy_fp8_scaled/blob/main/SkyReelsV3/Wan21-SkyReelsV3-A2V_fp8_scaled_mixed.safetensors</td>
+    </tr>
+    <tr>
+      <td>303</td>
+      <td>MarkdownNote</td>
+      <td>Alternative to the download node is to use single .safetensors</td>
+    </tr>
+    <tr>
+      <td>301</td>
+      <td>MelBandRoFormerModelLoader</td>
+      <td>MelBandRoformer_fp16.safetensors</td>
+    </tr>
+    <tr>
+      <td>122</td>
+      <td>WanVideoModelLoader</td>
+      <td>Wan21-SkyReelsV3-A2V_fp8_scaled_mixed.safetensors</td>
+    </tr>
+    <tr>
+      <td>241</td>
+      <td>WanVideoTextEncodeCached</td>
+      <td>umt5-xxl-enc-bf16.safetensors</td>
+    </tr>
+    <tr>
+      <td>323</td>
+      <td>WanVideoTextEncodeCached</td>
+      <td>umt5-xxl-enc-bf16.safetensors</td>
+    </tr>
+    <tr>
+      <td>129</td>
+      <td>WanVideoVAELoader</td>
+      <td>Wan2_1_VAE_bf16.safetensors</td>
+    </tr>
+    <tr>
+      <td>300</td>
+      <td>Wav2VecModelLoader</td>
+      <td>wav2vec2-chinese-base_fp16.safetensors</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
